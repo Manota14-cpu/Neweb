@@ -9,3 +9,6 @@ next-env.d.ts
 Thumbs.db
 
 .vercel
+
+# Pristine copies kept by scripts/optimize-textures.mjs
+.asset-originals/
