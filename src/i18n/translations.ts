@@ -48,6 +48,7 @@ export type TranslationKey =
   | 'deepspace.space' | 'deepspace.neverEnds' | 'deepspace.title' | 'deepspace.subtitle' | 'deepspace.rebegin'
   | 'deepspace.audio.on' | 'deepspace.audio.off'
   | 'footer.desc' | 'footer.email' | 'footer.join' | 'footer.explore' | 'footer.resources' | 'footer.tagline' | 'footer.since'
+  | 'footer.rights' | 'footer.createdBy'
   | `discoveries.item.${string}.title` | `discoveries.item.${string}.date` | `discoveries.item.${string}.description`
   | `discoveries.item.${string}.significance`   | `discoveries.item.${string}.keyFigure`
   | `discoveries.item.${string}.stat.${string}`
@@ -129,6 +130,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'footer.explore': 'Explore', 'footer.resources': 'Resources',
     'footer.tagline': 'Exploring the universe, one pixel at a time.',
     'footer.since': 'Days since Big Bang: 13.8 billion years',
+    'footer.rights': 'All rights reserved.', 'footer.createdBy': 'Designed and developed by',
     'planet.mercury.description': 'The smallest planet in our solar system and closest to the Sun. A world of extremes, where scorching days give way to freezing nights. Its cratered surface resembles our Moon, bearing witness to billions of years of cosmic impacts.',
     'planet.venus.description': 'Earth\'s "twin" in size but radically different in character. Shrouded in thick, toxic clouds of sulfuric acid, Venus is the hottest planet in our solar system — a runaway greenhouse effect turned it into a hellish landscape.',
     'planet.earth.description': 'Our pale blue marble — the only known world to harbor life. From the deepest oceans to the highest mountains, Earth is a dynamic, living planet with a protective magnetic field and life-sustaining atmosphere.',
@@ -314,6 +316,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'footer.explore': 'Explorar', 'footer.resources': 'Recursos',
     'footer.tagline': 'Explorando o universo, um pixel de cada vez.',
     'footer.since': 'Dias desde o Big Bang: 13,8 bilhões de anos',
+    'footer.rights': 'Todos os direitos reservados.', 'footer.createdBy': 'Concebido e desenvolvido por',
     'planet.mercury.description': 'O menor planeta do nosso sistema solar e mais próximo do Sol. Um mundo de extremos, onde dias escaldantes dão lugar a noites congelantes. Sua superfície cheia de crateras lembra nossa Lua, testemunhando bilhões de anos de impactos cósmicos.',
     'planet.venus.description': 'O "gêmeo" da Terra em tamanho, mas radicalmente diferente em caráter. Envolto em espessas nuvens tóxicas de ácido sulfúrico, Vênus é o planeta mais quente do nosso sistema solar — um efeito estufa descontrolado o transformou em uma paisagem infernal.',
     'planet.earth.description': 'Nosso mármore azul pálido — o único mundo conhecido a abrigar vida. Dos oceanos mais profundos às montanhas mais altas, a Terra é um planeta dinâmico e vivo, com um campo magnético protetor e uma atmosfera sustentadora de vida.',
@@ -499,6 +502,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'footer.explore': 'Explorar', 'footer.resources': 'Recursos',
     'footer.tagline': 'Explorando el universo, un píxel a la vez.',
     'footer.since': 'Días desde el Big Bang: 13,8 mil millones de años',
+    'footer.rights': 'Todos los derechos reservados.', 'footer.createdBy': 'Diseñado y desarrollado por',
     'planet.mercury.description': 'El planeta más pequeño de nuestro sistema solar y el más cercano al Sol. Un mundo de extremos, donde los días abrasadores dan paso a noches heladas. Su superficie llena de cráteres se asemeja a nuestra Luna, siendo testigo de miles de millones de años de impactos cósmicos.',
     'planet.venus.description': 'El "gemelo" de la Tierra en tamaño pero radicalmente diferente en carácter. Envuelto en espesas nubes tóxicas de ácido sulfúrico, Venus es el planeta más caliente de nuestro sistema solar — un efecto invernadero descontrolado lo convirtió en un paisaje infernal.',
     'planet.earth.description': 'Nuestra canica azul pálida — el único mundo conocido que alberga vida. Desde los océanos más profundos hasta las montañas más altas, la Tierra es un planeta dinámico y vivo, con un campo magnético protector y una atmósfera que sustenta la vida.',
@@ -684,6 +688,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'footer.explore': 'Explorer', 'footer.resources': 'Ressources',
     'footer.tagline': 'Explorer l\'univers, un pixel à la fois.',
     'footer.since': 'Jours depuis le Big Bang : 13,8 milliards d\'années',
+    'footer.rights': 'Tous droits réservés.', 'footer.createdBy': 'Conçu et développé par',
     'planet.mercury.description': 'La plus petite planète de notre système solaire et la plus proche du Soleil. Un monde d\'extrêmes, où des jours brûlants cèdent la place à des nuits glacées. Sa surface cratérisée ressemble à notre Lune, témoignant de milliards d\'années d\'impacts cosmiques.',
     'planet.venus.description': 'La "jumelle" de la Terre en taille mais radicalement différente de caractère. Enveloppée d\'épais nuages toxiques d\'acide sulfurique, Vénus est la planète la plus chaude de notre système solaire — un effet de serre incontrôlé l\'a transformée en un paysage infernal.',
     'planet.earth.description': 'Notre bille bleue pâle — le seul monde connu à abriter la vie. Des océans les plus profonds aux plus hautes montagnes, la Terre est une planète dynamique et vivante, avec un champ magnétique protecteur et une atmosphère propice à la vie.',

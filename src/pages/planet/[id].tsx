@@ -7,10 +7,9 @@ import { planets, PlanetData } from '@/data/planets'
 import { easeOutExpo, pageTransition } from '@/animations/variants'
 import { useLanguage } from '@/contexts/LanguageContext'
 import PlanetSVG from '@/components/planets/PlanetSVG'
+import { CREATOR, SITE_URL, copyrightLine } from '@/lib/site'
 
 const Planet3D = dynamic(() => import('@/components/planets/Planet3D'), { ssr: false })
-
-const SITE_URL = 'https://neweb-two.vercel.app'
 
 export async function getStaticPaths() {
   const paths = planets.map((p) => ({ params: { id: p.id } }))
@@ -477,6 +476,25 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
               </AnimatePresence>
             </div>
           </div>
+        </div>
+
+        {/* This page has no <Footer>, so the notice is repeated here rather
+            than only appearing on the home page. */}
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] font-body text-white/40">
+          <p className="text-center sm:text-left">
+            {copyrightLine()}. {t('footer.rights')}
+          </p>
+          <p className="text-center sm:text-right">
+            {t('footer.createdBy')}{' '}
+            <a
+              href={CREATOR.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/70 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+            >
+              {CREATOR.name}
+            </a>
+          </p>
         </div>
       </div>
     </motion.div>

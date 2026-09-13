@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document'
+import { CREATOR, OWNER, copyrightLine } from '@/lib/site'
 
 export default function Document() {
   return (
@@ -16,7 +17,11 @@ export default function Document() {
 
         <meta charSet="utf-8" />
         <meta name="keywords" content="solar system, space, planets, NASA, universe, exploration, astronomy, cosmos, BWL Studios" />
-        <meta name="author" content="BWL Studios" />
+        <meta name="author" content={OWNER.name} />
+        <meta name="copyright" content={copyrightLine()} />
+        {/* Credits the studio that built the site, mirroring the footer notice. */}
+        <link rel="author" href={CREATOR.url} />
+        <meta name="designer" content={CREATOR.name} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://neweb-two.vercel.app" />
 
@@ -47,7 +52,14 @@ export default function Document() {
               "name": "BWL Studios",
               "url": "https://neweb-two.vercel.app",
               "description": "Journey across the Solar System through an immersive, cinematic experience.",
-              "author": { "@type": "Organization", "name": "BWL Studios" },
+              "author": { "@type": "Organization", "name": OWNER.name },
+              "copyrightHolder": { "@type": "Organization", "name": OWNER.name },
+              "copyrightYear": new Date().getFullYear(),
+              "creator": {
+                "@type": "Organization",
+                "name": CREATOR.name,
+                "url": CREATOR.url,
+              },
               "inLanguage": ["en", "pt", "es", "fr"],
             }),
           }}

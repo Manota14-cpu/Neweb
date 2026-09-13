@@ -5,6 +5,7 @@ import { fadeInUp, staggerContainer } from '@/animations/variants'
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
 import { useLanguage } from '@/contexts/LanguageContext'
 import SocialIcons from '@/components/ui/SocialIcons'
+import { CREATOR, copyrightLine } from '@/lib/site'
 
 function MiniSolarSystem() {
   return (
@@ -102,8 +103,22 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        <motion.div className="mt-16 pt-8 flex flex-col md:flex-row items-center justify-between gap-4" variants={fadeInUp} style={{ borderTop: '1px solid rgba(199,215,255,0.03)' }}>
-          <p className="text-[10px] font-body text-white">&copy; 2026 BWL Studios Copyright</p>
+        <motion.div className="mt-16 pt-8 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4" variants={fadeInUp} style={{ borderTop: '1px solid rgba(199,215,255,0.03)' }}>
+          <p className="text-[10px] font-body text-white/60 text-center md:text-left">
+            {copyrightLine()}. {t('footer.rights')}
+          </p>
+
+          <p className="text-[10px] font-body text-white/60 text-center md:text-right">
+            {t('footer.createdBy')}{' '}
+            <a
+              href={CREATOR.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+            >
+              {CREATOR.name}
+            </a>
+          </p>
         </motion.div>
       </div>
     </motion.footer>

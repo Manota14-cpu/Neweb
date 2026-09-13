@@ -1,0 +1,19 @@
+/** Site-wide constants shared by the footer, the planet pages and the metadata. */
+
+export const SITE_URL = 'https://neweb-two.vercel.app'
+
+/** Owner of the site and of its content. */
+export const OWNER = {
+  name: 'BWL Studios',
+} as const
+
+/** Studio credited with designing and building the site. */
+export const CREATOR = {
+  name: 'Visual Solution',
+  url: 'https://visual-solution.vercel.app',
+} as const
+
+/** e.g. "© 2026 BWL Studios" — the year is resolved at render time. */
+export function copyrightLine(year: number = new Date().getFullYear()): string {
+  return `© ${year} ${OWNER.name}`
+}
