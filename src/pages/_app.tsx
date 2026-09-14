@@ -4,6 +4,7 @@ import '@/styles/globals.css'
 import { MotionConfig } from 'framer-motion'
 import { LenisProvider } from '@/hooks/useLenis'
 import { LanguageProvider } from '@/contexts/LanguageContext'
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
 import { OWNER } from '@/lib/site'
 
 export default function App({ Component, pageProps, router }: AppProps) {
@@ -19,6 +20,9 @@ export default function App({ Component, pageProps, router }: AppProps) {
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
+
+      {/* Inert unless NEXT_PUBLIC_GA_ID is set. */}
+      <GoogleAnalytics />
       {/* `reducedMotion="user"` makes Framer Motion honour the OS setting; the
           CSS media query alone does not reach JS-driven animation. */}
       <MotionConfig reducedMotion="user">
