@@ -2,9 +2,9 @@
 
 export const SITE_URL = 'https://neweb-two.vercel.app'
 
-/** Owner of the site and of its content. */
+/** Owner of the site and of its content. Matches the wordmark in logo.png. */
 export const OWNER = {
-  name: 'BWL Studios',
+  name: 'Cosmic Space',
 } as const
 
 /** Studio credited with designing and building the site. */
@@ -13,7 +13,7 @@ export const CREATOR = {
   url: 'https://visual-solution.vercel.app',
 } as const
 
-/** e.g. "© 2026 BWL Studios" — the year is resolved at render time. */
+/** e.g. "© 2026 Cosmic Space" — the year is resolved at render time. */
 export function copyrightLine(year: number = new Date().getFullYear()): string {
   return `© ${year} ${OWNER.name}`
 }

@@ -1,5 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document'
-import { CREATOR, OWNER, copyrightLine } from '@/lib/site'
+import { CREATOR, OWNER, SITE_URL, copyrightLine } from '@/lib/site'
 
 export default function Document() {
   return (
@@ -16,29 +16,29 @@ export default function Document() {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
         <meta charSet="utf-8" />
-        <meta name="keywords" content="solar system, space, planets, NASA, universe, exploration, astronomy, cosmos, BWL Studios" />
+        <meta name="keywords" content={`solar system, space, planets, NASA, universe, exploration, astronomy, cosmos, ${OWNER.name}`} />
         <meta name="author" content={OWNER.name} />
         <meta name="copyright" content={copyrightLine()} />
         {/* Credits the studio that built the site, mirroring the footer notice. */}
         <link rel="author" href={CREATOR.url} />
         <meta name="designer" content={CREATOR.name} />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://neweb-two.vercel.app" />
+        <link rel="canonical" href={SITE_URL} />
 
-        <meta property="og:title" content="BWL Studios — Explore the Solar System" />
+        <meta property="og:title" content={`${OWNER.name} — Explore the Solar System`} />
         <meta property="og:description" content="Journey across the Solar System through an immersive, cinematic experience. Explore planets, black holes, and the infinite universe." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://neweb-two.vercel.app" />
-        <meta property="og:image" content="https://neweb-two.vercel.app/logo.png" />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:image" content={`${SITE_URL}/logo.png`} />
         <meta property="og:image:width" content="512" />
         <meta property="og:image:height" content="341" />
-        <meta property="og:site_name" content="BWL Studios" />
+        <meta property="og:site_name" content={OWNER.name} />
         <meta property="og:locale" content="en_US" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="BWL Studios — Explore the Solar System" />
+        <meta name="twitter:title" content={`${OWNER.name} — Explore the Solar System`} />
         <meta name="twitter:description" content="Journey across the Solar System through an immersive, cinematic experience. Explore planets, black holes, and the infinite universe." />
-        <meta name="twitter:image" content="https://neweb-two.vercel.app/logo.png" />
+        <meta name="twitter:image" content={`${SITE_URL}/logo.png`} />
 
         <link rel="icon" href="/logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/logo.png" />
@@ -49,8 +49,8 @@ export default function Document() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "BWL Studios",
-              "url": "https://neweb-two.vercel.app",
+              "name": OWNER.name,
+              "url": SITE_URL,
               "description": "Journey across the Solar System through an immersive, cinematic experience.",
               "author": { "@type": "Organization", "name": OWNER.name },
               "copyrightHolder": { "@type": "Organization", "name": OWNER.name },

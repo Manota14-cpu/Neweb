@@ -4,6 +4,7 @@ import '@/styles/globals.css'
 import { MotionConfig } from 'framer-motion'
 import { LenisProvider } from '@/hooks/useLenis'
 import { LanguageProvider } from '@/contexts/LanguageContext'
+import { OWNER } from '@/lib/site'
 
 export default function App({ Component, pageProps, router }: AppProps) {
   return (
@@ -11,7 +12,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
       {/* Page-level defaults. `_document` is rendered once per request and is
           not the right place for <title>; per-page <Head> overrides these. */}
       <Head>
-        <title>BWL Studios — Solar System &amp; Space Exploration</title>
+        <title>{`${OWNER.name} — Solar System & Space Exploration`}</title>
         <meta
           name="description"
           content="Journey across the Solar System through an immersive, cinematic experience. Explore planets, discoveries, black holes, and the infinite universe."

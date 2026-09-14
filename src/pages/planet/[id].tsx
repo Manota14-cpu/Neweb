@@ -7,7 +7,7 @@ import { planets, PlanetData } from '@/data/planets'
 import { easeOutExpo, pageTransition } from '@/animations/variants'
 import { useLanguage } from '@/contexts/LanguageContext'
 import PlanetSVG from '@/components/planets/PlanetSVG'
-import { CREATOR, SITE_URL, copyrightLine } from '@/lib/site'
+import { CREATOR, OWNER, SITE_URL, copyrightLine } from '@/lib/site'
 
 const Planet3D = dynamic(() => import('@/components/planets/Planet3D'), { ssr: false })
 
@@ -309,7 +309,7 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
   ]
 
   const description = t(`planet.${planet.id}.description`)
-  const pageTitle = `${planet.name} — ${planet.nameLatin} | BWL Studios`
+  const pageTitle = `${planet.name} — ${planet.nameLatin} | ${OWNER.name}`
   const canonical = `${SITE_URL}/planet/${planet.id}`
 
   return (

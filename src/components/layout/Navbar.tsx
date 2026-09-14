@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import Image from 'next/image'
 import { scrollToTarget } from '@/hooks/useLenis'
+import { OWNER } from '@/lib/site'
 import { easePremium } from '@/animations/variants'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -75,7 +76,7 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between h-12 md:h-14 px-4 md:px-6">
           <a href="#hero" className="flex items-center gap-2 group" onClick={(e) => goToSection(e, '#hero')}>
-            <Image src="/logo.png" alt="BWL Studios" width={28} height={28} priority className="h-7 w-auto" />
+            <Image src="/logo.png" alt={OWNER.name} width={28} height={28} priority className="h-7 w-auto" />
           </a>
 
           <div className="hidden md:flex items-center gap-0.5">

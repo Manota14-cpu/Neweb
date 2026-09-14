@@ -5,7 +5,7 @@ import { fadeInUp, staggerContainer } from '@/animations/variants'
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
 import { useLanguage } from '@/contexts/LanguageContext'
 import SocialIcons from '@/components/ui/SocialIcons'
-import { CREATOR, copyrightLine } from '@/lib/site'
+import { CREATOR, OWNER, copyrightLine } from '@/lib/site'
 
 function MiniSolarSystem() {
   return (
@@ -59,7 +59,7 @@ export default function Footer() {
               }}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); (e.currentTarget as HTMLDivElement).click() } }}
             >
-              <Image src="/logo.png" alt="BWL Studios" width={40} height={40} className="h-10 w-auto" />
+              <Image src="/logo.png" alt={OWNER.name} width={40} height={40} className="h-10 w-auto" />
             </div>
             <div className="mt-4">
               <SocialIcons horizontal />
