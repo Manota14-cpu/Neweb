@@ -11,6 +11,7 @@ export const OWNER = {
 export const CREATOR = {
   name: 'Visual Solution',
   url: 'https://visual-solution.vercel.app',
+  instagram: 'https://www.instagram.com/visualsolution.com.ar/',
 } as const
 
 /** e.g. "© 2026 Cosmic Space" — the year is resolved at render time. */
