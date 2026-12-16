@@ -137,8 +137,8 @@ function ComparisonTab({ planet }: { planet: PlanetData }) {
           return (
             <div key={m.key} className="rounded-lg bg-white/[0.02] border border-white/[0.06] p-4">
               <div className="flex items-baseline justify-between mb-3">
-                <span className="text-[9px] font-body text-white/40 tracking-widest uppercase">{m.label}</span>
-                <span className="text-[9px] font-body text-white/30">{m.unit}</span>
+                <span className="text-[11px] font-body text-white/40 tracking-widest uppercase">{m.label}</span>
+                <span className="text-[11px] font-body text-white/30">{m.unit}</span>
               </div>
 
               <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
@@ -217,7 +217,7 @@ function MoonsTab({ planet }: { planet: PlanetData }) {
         })}
       </div>
 
-      <p className="text-[9px] uppercase tracking-widest font-body text-white/30 mb-3">
+      <p className="text-[11px] uppercase tracking-widest font-body text-white/30 mb-3">
         {t('planetDetail.moonsShown')} · {planet.mainMoons.length}/{planet.moons}
       </p>
       <div className="space-y-3">
@@ -247,7 +247,7 @@ function NavbarBack({ backLabel }: { backLabel: string }) {
         <div className="flex items-center justify-between h-12 md:h-14 px-4 md:px-6">
           <Link
             href="/"
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-[9px] tracking-wider uppercase font-body transition-colors bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-white/70"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] tracking-wider uppercase font-body transition-colors bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-white/70"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -255,7 +255,7 @@ function NavbarBack({ backLabel }: { backLabel: string }) {
             {backLabel}
           </Link>
 
-          <span className="text-[9px] tracking-wider uppercase font-body text-white/40">Solar System</span>
+          <span className="text-[11px] tracking-wider uppercase font-body text-white/40">Solar System</span>
           <div className="w-16" />
         </div>
       </div>
@@ -294,7 +294,7 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
       <div className="min-h-screen flex items-center justify-center" style={{ background: '#000000' }}>
         <div className="text-center">
           <p className="text-sm font-body text-white/50">{t('planetDetail.notFound')}</p>
-          <Link href="/" className="inline-block mt-4 px-4 py-2 rounded-lg text-[9px] tracking-wider uppercase font-body bg-white/[0.04] border border-white/[0.06] text-white/70">
+          <Link href="/" className="inline-block mt-4 px-4 py-2 rounded-lg text-[11px] tracking-wider uppercase font-body bg-white/[0.04] border border-white/[0.06] text-white/70">
             {t('planetDetail.backToHome')}
           </Link>
         </div>
@@ -328,7 +328,7 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={`${SITE_URL}/logo.png`} />
+        <meta property="og:image" content={`${SITE_URL}/og-image.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={description} />
@@ -379,13 +379,13 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
                     <button
                       type="button"
                       onClick={share}
-                      className="px-4 py-2 rounded-lg text-[9px] tracking-wider uppercase font-body transition-colors bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-white/70"
+                      className="px-4 py-2 rounded-lg text-[11px] tracking-wider uppercase font-body transition-colors bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-white/70"
                     >
                       {copied ? t('planetDetail.shareCopied') : t('planetDetail.share')}
                     </button>
                     {/* Replaces a permanently disabled "View in 3D — coming soon"
                         button that sat next to a live, interactive 3D model. */}
-                    <span className="text-[9px] tracking-wider uppercase font-body text-white/35">
+                    <span className="text-[11px] tracking-wider uppercase font-body text-white/35">
                       {t('planetDetail.dragHint')}
                     </span>
                   </div>
@@ -436,19 +436,19 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
                         { label: t('planetDetail.stat.discovery'), value: planet.discovery },
                       ].map((s) => (
                         <div key={s.label} className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                          <p className="text-[9px] uppercase tracking-wider font-body text-white/40">{s.label}</p>
+                          <p className="text-[11px] uppercase tracking-wider font-body text-white/40">{s.label}</p>
                           <p className="text-sm text-white/90 mt-1.5 font-body font-medium">{s.value}</p>
                         </div>
                       ))}
                     </div>
 
                     <div className="mt-8 p-5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                      <p className="text-[9px] uppercase tracking-wider font-body mb-3 text-white/50">{t('planetDetail.atmosphere')}</p>
+                      <p className="text-[11px] uppercase tracking-wider font-body mb-3 text-white/50">{t('planetDetail.atmosphere')}</p>
                       <p className="text-sm font-body text-white/80 leading-relaxed">{planet.atmosphere}</p>
                     </div>
 
                     <div className="mt-8">
-                      <p className="text-[9px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.missions')}</p>
+                      <p className="text-[11px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.missions')}</p>
                       <div className="flex flex-wrap gap-3">
                         {planet.missions.map((m) => (
                           <span key={m} className="px-3 py-1.5 rounded-full text-[10px] font-body bg-white/[0.03] border border-white/[0.06] text-white/70">
@@ -459,7 +459,7 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
                     </div>
 
                     <div className="mt-8">
-                      <p className="text-[9px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.facts')}</p>
+                      <p className="text-[11px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.facts')}</p>
                       <ul className="space-y-3">
                         {planet.facts.map((f, i) => (
                           <li key={i} className="flex items-start gap-3 text-sm font-body text-white/70 leading-relaxed">
@@ -478,9 +478,36 @@ export default function PlanetPage({ planet }: { planet: PlanetData | null }) {
           </div>
         </div>
 
+        {/* Prev / next keeps the reader moving through the system instead of
+            ending on a dead end that only offers "Back". */}
+        {(() => {
+          const i = planets.findIndex((p) => p.id === planet.id)
+          const prev = planets[(i - 1 + planets.length) % planets.length]
+          const next = planets[(i + 1) % planets.length]
+          return (
+            <nav aria-label="Planets" className="mt-6 grid grid-cols-2 gap-3">
+              {[{ p: prev, label: t('planetDetail.prev'), dir: -1 }, { p: next, label: t('planetDetail.next'), dir: 1 }].map(({ p, label, dir }) => (
+                <Link
+                  key={p.id}
+                  href={`/planet/${p.id}`}
+                  className={`group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5 transition-colors hover:border-white/25 hover:bg-white/[0.04] ${dir > 0 ? 'flex-row-reverse text-right' : ''}`}
+                >
+                  <PlanetSVG planetId={p.id} size={44} animate={false} showAtmosphere={false} />
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-white/50">
+                      {dir < 0 ? '← ' : ''}{label}{dir > 0 ? ' →' : ''}
+                    </span>
+                    <span className="block font-heading text-lg sm:text-xl text-white mt-0.5 truncate">{p.name}</span>
+                  </span>
+                </Link>
+              ))}
+            </nav>
+          )
+        })()}
+
         {/* This page has no <Footer>, so the notice is repeated here rather
             than only appearing on the home page. */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] font-body text-white/40">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-body text-white/40">
           <p className="text-center sm:text-left">
             {copyrightLine()}. {t('footer.rights')}
           </p>

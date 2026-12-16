@@ -14,7 +14,7 @@ interface MagneticButtonProps {
 }
 
 const sizeMap = {
-  sm: 'px-4 py-2 text-[9px]',
+  sm: 'px-4 py-2 text-[11px]',
   md: 'px-6 py-3 text-[10px]',
   lg: 'px-10 py-4 text-xs',
 }

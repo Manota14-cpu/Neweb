@@ -19,8 +19,8 @@ export default function BlackHoleSection() {
             initial="hidden"
             animate={isVisible ? 'visible' : 'hidden'}
           >
-            <SectionHeader title={t('blackhole.title')} subtitle={t('blackhole.subtitle')} tag={t('blackhole.tag')} />
-            <motion.p className="text-base md:text-lg leading-relaxed font-body mb-8 text-white" variants={fadeInUp}>
+            <SectionHeader index="08" align="left" title={t('blackhole.title')} subtitle={t('blackhole.subtitle')} tag={t('blackhole.tag')} />
+            <motion.p className="text-base md:text-lg leading-relaxed font-body mb-8 text-white/75 max-w-[52ch]" variants={fadeInUp}>
               {t('blackhole.desc')}
             </motion.p>
             <motion.div className="grid grid-cols-2 gap-4" variants={fadeInUp}>
@@ -30,9 +30,9 @@ export default function BlackHoleSection() {
                 { label: t('blackhole.stat3.label'), value: t('blackhole.stat3.value') },
                 { label: t('blackhole.stat4.label'), value: t('blackhole.stat4.value') },
               ].map((stat) => (
-                <div key={stat.label} className="p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <p className="text-[10px] uppercase tracking-wider font-body mb-1 text-white/50">{stat.label}</p>
-                  <p className="text-xs text-white font-body">{stat.value}</p>
+                <div key={stat.label} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <p className="eyebrow !text-[11px] mb-2">{stat.label}</p>
+                  <p className="text-base text-white font-body font-medium">{stat.value}</p>
                 </div>
               ))}
             </motion.div>
@@ -47,12 +47,13 @@ export default function BlackHoleSection() {
             <div className="relative w-[50vmin] h-[50vmin] max-w-[500px] max-h-[500px]">
               <img
                 src="/black-hole.jpg"
-                alt="M87* supermassive black hole captured by Event Horizon Telescope"
+                alt="M87* supermassive black hole captured by the Event Horizon Telescope"
                 width="500" height="500"
                 className="w-full h-full object-cover rounded-full"
                 loading="lazy"
                 style={{ boxShadow: '0 0 80px rgba(255,100,50,0.15), 0 0 200px rgba(255,50,0,0.05)' }}
               />
+              <p className="eyebrow !text-[10px] absolute -bottom-8 left-0 right-0 text-center !text-white/40">EHT Collaboration · M87*, 2019</p>
             </div>
           </motion.div>
         </div>

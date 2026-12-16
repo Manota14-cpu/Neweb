@@ -1,42 +1,47 @@
 import { motion } from 'framer-motion'
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
-import { staggerContainer, fadeInUp, fadeIn, revealFromLeft } from '@/animations/variants'
+import { fadeInUp, staggerContainer } from '@/animations/variants'
 
 interface SectionHeaderProps {
   title: string
   subtitle?: string
   tag?: string
+  /** Two-digit chapter number shown before the tag, e.g. "02". */
+  index?: string
   align?: 'left' | 'center'
 }
 
-export default function SectionHeader({ title, subtitle, tag, align = 'center' }: SectionHeaderProps) {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 })
+/**
+ * Editorial section header: a mono eyebrow ("02 — Planets"), a balanced
+ * display title and a muted lede.
+ *
+ * The copy is rendered visible on the server and only nudged in once on
+ * first view (`once: true`). It used to toggle back to hidden whenever it left
+ * the viewport, so scrolling up past a section blanked its heading.
+ */
+export default function SectionHeader({ title, subtitle, tag, index, align = 'center' }: SectionHeaderProps) {
+  const centered = align === 'center'
 
   return (
-    <motion.div
-      ref={ref}
-      className={`mb-4 md:mb-6 ${align === 'center' ? 'text-center' : 'text-left'}`}
+    <motion.header
+      className={`mb-10 md:mb-14 ${centered ? 'text-center' : 'text-left'}`}
       variants={staggerContainer}
       initial="hidden"
-      animate={isVisible ? 'visible' : 'hidden'}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
     >
       {tag && (
-        <motion.div variants={fadeIn} className={`mb-2 ${align === 'center' ? 'flex justify-center' : ''}`}>
-          <span
-            className="inline-block px-3 py-1 rounded text-[9px] tracking-[0.25em] uppercase font-body"
-            style={{
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.06)',
-              color: 'white',
-            }}
-          >
-            {tag}
-          </span>
-        </motion.div>
+        <motion.p
+          variants={fadeInUp}
+          className={`eyebrow flex items-center gap-3 mb-4 ${centered ? 'justify-center' : ''}`}
+        >
+          {index && <span className="text-white/90">{index}</span>}
+          {index && <span aria-hidden="true" className="h-px w-8 bg-white/25" />}
+          <span>{tag}</span>
+        </motion.p>
       )}
 
       <motion.h2
-        className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-tight"
+        className="font-heading text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[1] tracking-tight text-balance"
         variants={fadeInUp}
       >
         <span className="text-gradient">{title}</span>
@@ -44,20 +49,12 @@ export default function SectionHeader({ title, subtitle, tag, align = 'center' }
 
       {subtitle && (
         <motion.p
-          className="mt-1 text-base md:text-lg max-w-2xl font-body font-light leading-relaxed text-white"
+          className={`mt-5 text-base md:text-lg max-w-[52ch] font-body leading-relaxed text-white/65 text-pretty ${centered ? 'mx-auto' : ''}`}
           variants={fadeInUp}
         >
           {subtitle}
         </motion.p>
       )}
-
-      <motion.div
-        className={`mt-3 h-px max-w-[60px] ${align === 'center' ? 'mx-auto' : ''}`}
-        style={{
-          background: 'linear-gradient(90deg, rgba(250,250,250,0.15), rgba(250,250,250,0.05))',
-        }}
-        variants={revealFromLeft}
-      />
-    </motion.div>
+    </motion.header>
   )
 }

@@ -16,6 +16,11 @@ export function useIntersectionObserver<T extends HTMLElement = HTMLDivElement>(
   useEffect(() => {
     const element = ref.current
     if (!element) return
+    // Without the API the content would stay hidden forever; show it instead.
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true)
+      return
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

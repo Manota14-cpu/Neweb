@@ -31,6 +31,11 @@ export default function GsapReveal({
 
         // gsap.context tears down the tween AND its ScrollTrigger. Killing the
         // tween alone left orphaned triggers behind on every remount.
+        // A section already on screen (a reload mid-page, a deep link) has
+        // nothing to reveal: hiding it first only produced a blank flash.
+        const rect = el.getBoundingClientRect()
+        if (rect.top < window.innerHeight * 0.88) return
+
         ctx = gsap.context(() => {
           gsap.fromTo(
             el,
@@ -46,7 +51,9 @@ export default function GsapReveal({
               duration: 1.2,
               delay,
               ease: 'power3.out',
-              scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
+              // Play once. `reverse` faded whole sections back to invisible every
+              // time the reader scrolled up past them.
+              scrollTrigger: { trigger: el, start: 'top 88%', once: true },
             },
           )
         }, el)

@@ -83,7 +83,7 @@ function ComparisonTab({ planet }: { planet: PlanetData }) {
           const max = Math.max(v, e.val)
           return (
             <div key={item.key} className="rounded-lg bg-white/[0.02] border border-white/[0.06] p-4">
-              <div className="text-[9px] font-body text-white/40 tracking-widest uppercase mb-3">{item.label}</div>
+              <div className="text-[11px] font-body text-white/40 tracking-widest uppercase mb-3">{item.label}</div>
               <div className="flex items-center justify-between gap-3 mb-3">
                 <div className="flex items-center gap-2 text-left min-w-0">
                   <div className="w-1.5 h-1.5 rounded-full bg-white/30 shrink-0" />
@@ -290,12 +290,12 @@ export default function PlanetDetail({ planet, onClose }: PlanetDetailProps) {
                   <div className="flex gap-3 mt-5">
                     <button
                       onClick={() => { if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(planet.name).catch(() => {}) }}
-                      className="px-4 py-2 rounded-lg text-[9px] tracking-wider uppercase font-body transition-colors bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-white/70"
+                      className="px-4 py-2 rounded-lg text-[11px] tracking-wider uppercase font-body transition-colors bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-white/70"
                     >
                       {t('planetDetail.share')}
                     </button>
                     <button
-                      className="px-4 py-2 rounded-lg text-[9px] tracking-wider uppercase font-body bg-white/[0.02] border border-white/[0.04] text-white/40 cursor-default"
+                      className="px-4 py-2 rounded-lg text-[11px] tracking-wider uppercase font-body bg-white/[0.02] border border-white/[0.04] text-white/40 cursor-default"
                       title={t('planetDetail.comingSoon')}
                     >
                       {t('planetDetail.view3d')}
@@ -342,19 +342,19 @@ export default function PlanetDetail({ planet, onClose }: PlanetDetailProps) {
                       { label: t('planetDetail.stat.discovery'), value: planet.discovery.split(' — ')[0] },
                     ].map((s) => (
                       <div key={s.label} className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                        <p className="text-[9px] uppercase tracking-wider font-body text-white/40">{s.label}</p>
+                        <p className="text-[11px] uppercase tracking-wider font-body text-white/40">{s.label}</p>
                         <p className="text-sm text-white/90 mt-1.5 font-body font-medium">{s.value}</p>
                       </div>
                     ))}
                   </div>
 
                   <div className="mt-8 p-5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                    <p className="text-[9px] uppercase tracking-wider font-body mb-3 text-white/50">{t('planetDetail.atmosphere')}</p>
+                    <p className="text-[11px] uppercase tracking-wider font-body mb-3 text-white/50">{t('planetDetail.atmosphere')}</p>
                     <p className="text-sm font-body text-white/80 leading-relaxed">{planet.atmosphere}</p>
                   </div>
 
                   <div className="mt-8">
-                    <p className="text-[9px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.missions')}</p>
+                    <p className="text-[11px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.missions')}</p>
                     <div className="flex flex-wrap gap-3">
                       {planet.missions.map((m) => (
                         <span key={m} className="px-3 py-1.5 rounded-full text-[10px] font-body bg-white/[0.03] border border-white/[0.06] text-white/70">
@@ -365,7 +365,7 @@ export default function PlanetDetail({ planet, onClose }: PlanetDetailProps) {
                   </div>
 
                   <div className="mt-8">
-                    <p className="text-[9px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.facts')}</p>
+                    <p className="text-[11px] uppercase tracking-wider font-body mb-4 text-white/50">{t('planetDetail.facts')}</p>
                     <ul className="space-y-3">
                       {planet.facts.slice(0, 3).map((f, i) => (
                         <li key={i} className="flex items-start gap-3 text-sm font-body text-white/70 leading-relaxed">

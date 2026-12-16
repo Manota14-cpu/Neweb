@@ -8,12 +8,11 @@ export default function Document() {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="dns-prefetch" href="https://images-assets.nasa.gov" />
-
+        
 
         <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
         <link href="https://api.fontshare.com/v2/css?f[]=geist@400,500,600&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
         <meta charSet="utf-8" />
         <meta name="keywords" content={`solar system, space, planets, NASA, universe, exploration, astronomy, cosmos, ${OWNER.name}`} />
@@ -29,16 +28,17 @@ export default function Document() {
         <meta property="og:description" content="Journey across the Solar System through an immersive, cinematic experience. Explore planets, black holes, and the infinite universe." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={SITE_URL} />
-        <meta property="og:image" content={`${SITE_URL}/logo.png`} />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="341" />
+        <meta property="og:image" content={`${SITE_URL}/og-image.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${OWNER.name} — Explore the Solar System`} />
         <meta property="og:site_name" content={OWNER.name} />
         <meta property="og:locale" content="en_US" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${OWNER.name} — Explore the Solar System`} />
         <meta name="twitter:description" content="Journey across the Solar System through an immersive, cinematic experience. Explore planets, black holes, and the infinite universe." />
-        <meta name="twitter:image" content={`${SITE_URL}/logo.png`} />
+        <meta name="twitter:image" content={`${SITE_URL}/og-image.jpg`} />
 
         <link rel="icon" href="/logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/logo.png" />

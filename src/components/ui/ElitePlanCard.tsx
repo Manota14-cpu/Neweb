@@ -9,119 +9,77 @@ interface ElitePlanCardProps {
   subtitle: string;
   description: string;
   highlights?: string[];
-  onAction?: () => void;
+  /** Page of this exact photo on images.nasa.gov. */
+  href?: string;
   className?: string;
 }
 
-/** Settles on load *or* error so a failed request cannot pin the skeleton on. */
-function useImageLoaded(src: string) {
-  const [loaded, setLoaded] = React.useState(false);
-  React.useEffect(() => {
-    let cancelled = false;
-    setLoaded(false);
-    const img = new Image();
-    const settle = () => { if (!cancelled) setLoaded(true); };
-    img.onload = settle;
-    img.onerror = settle;
-    img.src = src;
-    return () => {
-      cancelled = true;
-      img.onload = null;
-      img.onerror = null;
-    };
-  }, [src]);
-  return loaded;
-}
-
-export const ElitePlanCard = React.forwardRef<
-  HTMLDivElement,
-  ElitePlanCardProps
->(
-  (
-    {
-      className,
-      imageUrl,
-      title,
-      subtitle,
-      description,
-      highlights = [],
-      onAction,
-    },
-    ref
-  ) => {
+/**
+ * Photo card for the NASA highlights. One real link per card (the whole card
+ * used to be a role="button" with a second <button> nested inside it), and a
+ * flex column so every card's link lines up on the same baseline.
+ */
+export const ElitePlanCard = React.forwardRef<HTMLElement, ElitePlanCardProps>(
+  ({ className, imageUrl, title, subtitle, description, highlights = [], href }, ref) => {
     const { t } = useLanguage();
-    const imageLoaded = useImageLoaded(imageUrl);
-    const handleKeyDown = onAction
-      ? (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onAction(); } }
-      : undefined;
 
     return (
-      <motion.div
+      <motion.article
         ref={ref}
-        whileHover={{ scale: 1.02 }}
-        transition={{ type: "spring", stiffness: 250, damping: 20 }}
+        whileHover={{ y: -4 }}
+        transition={{ type: "spring", stiffness: 250, damping: 22 }}
         className={cn(
-          "relative w-full max-w-sm overflow-hidden rounded-3xl hover:shadow-xl bg-black cursor-pointer",
+          "group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-black",
           className
         )}
-        onClick={onAction}
-        onKeyDown={handleKeyDown}
-        tabIndex={onAction ? 0 : undefined}
-        role={onAction ? "button" : undefined}
-        aria-label={onAction ? `View ${title} on NASA Images` : undefined}
       >
-        <motion.div
-          className="relative h-64 w-full overflow-hidden bg-white/5"
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.45 }}
-        >
-          {!imageLoaded && (
-            <div className="absolute inset-0 animate-pulse bg-white/10" />
-          )}
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/5">
+          {/* Self-hosted NASA public-domain photo, pre-sized to 800x600. */}
           <img
             src={imageUrl}
-            alt={`${title} — ${subtitle} — NASA`}
+            alt={`${title} — ${subtitle}`}
+            width={800}
+            height={600}
             loading="lazy"
-            className={`h-full w-full object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.06]"
           />
-          <div className="absolute bottom-0 h-32 w-full bg-gradient-to-t from-black via-black/80 to-transparent" />
-        </motion.div>
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
+        </div>
 
-        <div className="relative z-10 p-6 bg-black text-white">
-          <p className="text-sm uppercase tracking-wider text-white">
-            {subtitle}
-          </p>
-          <h3 className="mt-1 text-2xl font-bold">{title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-white">
-            {description}
-          </p>
+        <div className="relative z-10 flex flex-1 flex-col p-6 text-white">
+          <p className="eyebrow">{subtitle}</p>
+          <h3 className="mt-2 font-heading text-2xl font-semibold leading-tight">{title}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-white/70">{description}</p>
 
           {highlights.length > 0 && (
-            <ul className="mt-4 grid grid-cols-2 gap-2 text-xs text-white">
+            <ul className="mt-4 flex flex-wrap gap-1.5 text-xs text-white/80">
               {highlights.map((item, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-center gap-2 rounded-md bg-white/10 px-2 py-1"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                <li key={idx} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1">
                   {item}
                 </li>
               ))}
             </ul>
           )}
 
-          {onAction && (
-            <div className="mt-6" onClick={(e) => e.stopPropagation()}>
-              <button
-                onClick={onAction}
-                className="w-full rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-black transition-all duration-200 hover:bg-gray-200 cursor-pointer"
-              >
+          {href && (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto pt-6 inline-flex items-center justify-between gap-2 text-sm font-medium text-white after:absolute after:inset-0 after:content-['']"
+            >
+              <span className="border-b border-white/30 pb-0.5 transition-colors group-hover:border-white">
                 {t('elitePlanCard.learnMore')}
-              </button>
-            </div>
+              </span>
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+              <span className="sr-only">— {title}, NASA</span>
+            </a>
           )}
         </div>
-      </motion.div>
+      </motion.article>
     );
   }
 );

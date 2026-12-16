@@ -25,7 +25,7 @@ function TempBar({ temp }: { temp: string }) {
       <div className="flex-1 h-1.5 rounded-full bg-gray-800/50">
         <motion.div className="h-full rounded-full" style={{ width: `${pct}%`, background: `hsl(${hue}, 70%, 50%)` }} initial={{ width: '0%' }} whileInView={{ width: `${pct}%` }} transition={{ duration: 1, delay: 0.3 }} />
       </div>
-      <span className="text-[9px] font-body text-white/60">{temp}</span>
+      <span className="font-mono text-[11px] text-white/60 tabular-nums whitespace-nowrap">{temp}</span>
     </div>
   )
 }
@@ -50,68 +50,70 @@ export default function PlanetCard({ planet, index }: PlanetCardProps) {
   return (
     <Link
       href={`/planet/${planet.id}`}
-      className="block group"
+      className="block group h-full"
       aria-label={`${t('planetCard.viewDetails')} ${planet.name}`}
     >
       <motion.div
-        className="relative rounded-3xl overflow-hidden h-full bg-black border border-gray-800/50 cursor-pointer"
+        className="relative rounded-3xl overflow-hidden h-full bg-black border border-white/10 transition-colors duration-300 group-hover:border-white/25 cursor-pointer"
         variants={scaleIn}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
-        whileHover={{ y: -6, scale: 1.02 }}
+        whileHover={{ y: -6 }}
         transition={{ type: "spring", stiffness: 250, damping: 20 }}
       >
-        <div className="p-6 md:p-8">
-          <div className="flex items-center gap-6 mb-4">
-            <motion.div
-              className="relative flex-shrink-0"
-              whileHover={{ scale: 1.1 }}
-              transition={{ duration: 0.4, ease: [0.16,1,0.3,1] }}
-            >
-              <PlanetSVG planetId={planet.id} size={96} animate interactive />
-            </motion.div>
-            <div className="min-w-0">
-              <h3 className="font-heading text-xl md:text-2xl font-bold text-white truncate">{planet.name}</h3>
-              <p className="text-xs text-white/60 italic mt-0.5 font-body">{planet.nameLatin}</p>
+        <div className="p-6 flex flex-col h-full">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs text-white/40 tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+            <div className="flex items-center gap-1.5 flex-wrap justify-end">
+              <span className="eyebrow !text-[10px] px-2 py-1 rounded-md bg-white/[0.04] border border-white/10">
+                {typeLabels[planet.type] || planet.type}
+              </span>
+              <span className="eyebrow !text-[10px] px-2 py-1 rounded-md bg-white/[0.04] border border-white/10" style={{ color: hab.color }}>
+                {hab.label}
+              </span>
             </div>
           </div>
 
-          <div className="mb-3 flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 rounded text-[8px] tracking-wider uppercase font-body bg-gray-800/50 text-white/60 border border-gray-700/50">
-              {typeLabels[planet.type] || planet.type}
-            </span>
-            <span className="px-2 py-0.5 rounded text-[8px] tracking-wider uppercase font-body flex items-center gap-1 bg-gray-800/50 border border-gray-700/50" style={{ color: hab.color }}>
-              {hab.label}
-            </span>
+          <div className="relative my-6 h-[124px] grid place-items-center">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 m-auto w-28 h-28 rounded-full blur-2xl opacity-30 transition-opacity duration-500 group-hover:opacity-60"
+              style={{ background: planet.color }}
+            />
+            <motion.div
+              className="relative"
+              whileHover={{ scale: 1.08 }}
+              transition={{ duration: 0.4, ease: [0.16,1,0.3,1] }}
+            >
+              <PlanetSVG planetId={planet.id} size={108} animate interactive />
+            </motion.div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mb-3">
+          <h3 className="font-heading text-2xl font-semibold text-white leading-tight">{planet.name}</h3>
+          <p className="text-sm text-white/50 italic mt-0.5 font-body">{planet.nameLatin}</p>
+
+          <dl className="grid grid-cols-2 gap-px mt-5 mb-4 rounded-xl overflow-hidden bg-white/10 border border-white/10">
             {[
               { label: t('planetCard.stat.diameter'), value: planet.diameter },
               { label: t('planetCard.stat.distance'), value: planet.distanceFromSun },
               { label: t('planetCard.stat.gravity'), value: planet.gravity },
               { label: t('planetCard.stat.moons'), value: planet.moons.toString() },
             ].map((stat) => (
-              <div key={stat.label} className="px-3 py-2 rounded-lg bg-gray-900/50">
-                <p className="text-[10px] text-white/60 uppercase tracking-wider font-body">{stat.label}</p>
-                <p className="text-xs text-white/80 mt-0.5 font-body">{stat.value}</p>
+              <div key={stat.label} className="px-3 py-2.5 bg-black">
+                <dt className="eyebrow !text-[10px]">{stat.label}</dt>
+                <dd className="text-sm text-white mt-1 font-body tabular-nums leading-snug">{stat.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
 
           <TempBar temp={planet.temperature} />
 
-          <div className="mt-3 flex items-center gap-2">
-            <span className="text-[8px] font-body text-white/40">{t('planetCard.sizeVsEarth')}</span>
-            <svg width="60" height="8" viewBox="0 0 60 8">
-              <rect x="0" y="2" width="60" height="4" rx="2" fill="rgba(255,255,255,0.06)" />
-              <motion.rect x="0" y="2" height="4" rx="2" fill={planet.color} initial={{ width: 0 }} whileInView={{ width: Math.min(60, (planet.size / 11.21) * 60) }} transition={{ duration: 1, delay: 0.5 }} opacity={0.6} />
+          <div className="mt-auto pt-5 flex items-center justify-between text-sm font-medium text-white">
+            <span className="border-b border-white/25 pb-0.5 transition-colors group-hover:border-white">{t('planetCard.explore')}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+              <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </div>
-
-          <div className="w-full py-2.5 mt-4 rounded-lg text-xs tracking-[0.2em] uppercase font-medium text-center text-black bg-white transition-all hover:bg-gray-200">
-            {t('planetCard.explore')}
           </div>
         </div>
       </motion.div>
