@@ -86,7 +86,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={(e) => goToSection(e, link.href)}
                 aria-current={activeSection === link.id ? 'true' : undefined}
-                className={`relative px-3 py-1.5 text-[9px] tracking-[0.25em] uppercase font-body transition-all duration-300 ${activeSection === link.id ? 'text-white' : 'text-white/60'}`}
+                className={`relative px-3 py-1.5 text-[11px] tracking-[0.25em] uppercase font-body transition-all duration-300 ${activeSection === link.id ? 'text-white' : 'text-white/60'}`}
               >
                 <span className="relative z-10">{t(link.key)}</span>
                 {activeSection === link.id && (
@@ -112,7 +112,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <div ref={langRef} className="relative">
               <button
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[9px] tracking-wider uppercase font-body transition-all duration-300"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] tracking-wider uppercase font-body transition-all duration-300"
                 style={{
                   background: scrolled ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.02)',
                   border: '1px solid rgba(255,255,255,0.08)',
@@ -167,7 +167,7 @@ export default function Navbar() {
             <a
               href="#planets"
               onClick={(e) => goToSection(e, '#planets')}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] tracking-wider uppercase font-body transition-all duration-300"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] tracking-wider uppercase font-body transition-all duration-300"
               style={{
                 background: 'rgba(255,255,255,0.04)',
                 border: '1px solid rgba(255,255,255,0.08)',

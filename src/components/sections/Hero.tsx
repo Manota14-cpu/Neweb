@@ -216,7 +216,7 @@ export default function Hero() {
       >
         <motion.div variants={fadeIn} className="mb-8">
           <span
-            className="inline-block px-5 py-2 rounded-full text-[10px] tracking-[0.35em] uppercase font-body relative overflow-hidden"
+            className="inline-block px-5 py-2 rounded-full text-[10px] tracking-[0.18em] uppercase font-body relative overflow-hidden"
             style={{
               background: 'rgba(255,255,255,0.03)',
               border: '1px solid rgba(255,255,255,0.06)',
@@ -281,7 +281,7 @@ export default function Hero() {
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <span className="text-[8px] tracking-[0.4em] uppercase font-body text-white">
+        <span className="text-[11px] tracking-[0.18em] uppercase font-body text-white">
           {t('hero.scroll')}
         </span>
         <motion.svg

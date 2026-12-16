@@ -42,8 +42,11 @@ function PlanetOrbit({ planet, index, total, stage, isVisible, animate, viewDeta
     enabled: animate,
   })
 
-  const spin = animate ? { rotate: 360 } : undefined
-  const counterSpin = animate ? { rotate: -360 } : undefined
+  // Spread the starting angles (golden angle) so the planets do not all
+  // begin stacked in one vertical line above the Sun.
+  const start = (index * 137.5) % 360
+  const spin = animate ? { rotate: [start, start + 360] } : { rotate: start }
+  const counterSpin = animate ? { rotate: [-start, -start - 360] } : { rotate: -start }
   const spinTransition = { duration: orbitDuration, repeat: Infinity, ease: 'linear' as const }
 
   return (
@@ -77,12 +80,13 @@ function PlanetOrbit({ planet, index, total, stage, isVisible, animate, viewDeta
       <motion.div
         className="absolute"
         style={{ left: 0, top: 0, width: 0, height: 0 }}
+        initial={{ rotate: start }}
         animate={spin}
         transition={spinTransition}
       >
         <div className="absolute" style={{ left: 0, top: -orbitRadius }}>
           {/* Counter-rotation at the same rate keeps the label upright. */}
-          <motion.div animate={counterSpin} transition={spinTransition}>
+          <motion.div initial={{ rotate: -start }} animate={counterSpin} transition={spinTransition}>
             <motion.div
               className="absolute flex flex-col items-center"
               style={{ left: -dotSize / 2, top: -dotSize / 2 }}
@@ -108,19 +112,19 @@ function PlanetOrbit({ planet, index, total, stage, isVisible, animate, viewDeta
                 </motion.span>
 
                 <span
-                  className="mt-2 whitespace-nowrap font-body uppercase text-center"
+                  className="mt-2 whitespace-nowrap font-mono uppercase text-center"
                   style={{
                     color: planet.color,
-                    fontSize: hovered ? 10 : 8,
-                    letterSpacing: '0.2em',
-                    opacity: hovered ? 1 : 0.65,
+                    fontSize: hovered ? 12 : 11,
+                    letterSpacing: '0.08em',
+                    opacity: hovered ? 1 : 0.8,
                     textShadow: '0 0 12px rgba(0,0,0,0.9)',
                     transition: 'font-size 0.2s, opacity 0.2s',
                   }}
                 >
                   {planet.name}
                   <span
-                    className="block text-[7px] tracking-normal font-normal text-white"
+                    className="block text-[11px] tracking-normal font-normal text-white"
                     style={{ opacity: hovered ? 0.8 : 0, transition: 'opacity 0.2s' }}
                   >
                     {planet.distanceFromSun}
@@ -172,7 +176,7 @@ export default function OrbitSystem() {
     <motion.section id="solar-system" ref={ref} className="relative py-12 md:py-16" style={{ opacity }}>
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div ref={headerRef}>
-          <SectionHeader title={t('orbitsystem.title')} subtitle={t('orbitsystem.subtitle')} tag={t('orbitsystem.tag')} />
+          <SectionHeader index="01" title={t('orbitsystem.title')} subtitle={t('orbitsystem.subtitle')} tag={t('orbitsystem.tag')} />
         </div>
 
         <motion.div

@@ -117,7 +117,7 @@ export default function DeepSpace() {
         <motion.div variants={fadeInUp} className="mb-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: 'rgba(199,215,255,0.02)', border: '1px solid rgba(199,215,255,0.04)' }}>
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400/60 animate-pulse" />
-            <span className="text-[8px] tracking-[0.35em] uppercase font-body text-white">
+            <span className="text-[11px] tracking-[0.18em] uppercase font-body text-white">
               {t('deepspace.title')}
             </span>
           </div>

@@ -20,7 +20,7 @@ function DiscoveryItem({ discovery, index, t }: { discovery: typeof discoveries[
   })
 
   return (
-    <motion.div ref={ref} className="relative mb-20 md:mb-28 last:mb-0">
+    <motion.div ref={ref} className="group/discovery relative mb-20 md:mb-28 last:mb-0 pl-6 md:pl-0">
       {/* `md:direction-rtl` was not a real Tailwind class; ordering is handled
           by the md:order-* utilities below. */}
       <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
@@ -31,22 +31,37 @@ function DiscoveryItem({ discovery, index, t }: { discovery: typeof discoveries[
           transition={{ duration: 0.8, ease: easeOutExpo }}
         >
           <div ref={parallaxRef} className="will-change-transform">
-            <div
-              className="relative aspect-[4/3] rounded-2xl overflow-hidden"
-              style={{ background: `linear-gradient(145deg, ${discovery.gradient})` }}
+            <figure
+              className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02]"
+              style={{ boxShadow: `0 30px 80px -40px ${discovery.accent}55` }}
             >
-              <div className="absolute inset-0" style={{
-                background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), transparent)',
-              }} />
-              <div className="absolute bottom-4 left-4 right-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {/* NASA public-domain photo, self-hosted and pre-sized to 1200x900. */}
+              <img
+                src={discovery.imageUrl}
+                alt={t(`discoveries.item.${discovery.id}.title`)}
+                width={1200}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-premium group-hover/discovery:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)' }}
+              />
+              <figcaption className="absolute top-3 right-3 eyebrow !text-[10px] px-2 py-1 rounded-md bg-black/55 backdrop-blur-sm text-white/70">
+                {discovery.credit}
+              </figcaption>
+              <dl className="absolute bottom-3 left-3 right-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {discovery.stats.map((stat, si) => (
-                  <div key={stat.label} className="p-2 rounded-lg" style={{ background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(10px)' }}>
-                    <p className="text-[10px] font-bold text-white">{stat.value}</p>
-                    <p className="text-[7px] text-white uppercase tracking-wider font-body">{t(`discoveries.item.${discovery.id}.stat.${si}`)}</p>
+                  <div key={stat.label} className="px-3 py-2 rounded-lg bg-black/55 backdrop-blur-md border border-white/10">
+                    <dd className="text-sm font-semibold text-white tabular-nums leading-tight">{stat.value}</dd>
+                    <dt className="eyebrow !text-[10px] mt-1 leading-tight">{t(`discoveries.item.${discovery.id}.stat.${si}`)}</dt>
                   </div>
                 ))}
-              </div>
-            </div>
+              </dl>
+            </figure>
           </div>
         </motion.div>
 
@@ -56,20 +71,20 @@ function DiscoveryItem({ discovery, index, t }: { discovery: typeof discoveries[
           initial="hidden"
           animate={isVisible ? 'visible' : 'hidden'}
         >
-          <motion.span className="inline-block text-[10px] tracking-[0.3em] uppercase font-body text-white" variants={fadeInUp}>
+          <motion.span className="eyebrow inline-block" style={{ color: discovery.accent }} variants={fadeInUp}>
             {t(`discoveries.item.${discovery.id}.date`)}
           </motion.span>
-          <motion.h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-semibold text-white" variants={fadeInUp}>
+          <motion.h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-semibold text-white text-balance" variants={fadeInUp}>
             {t(`discoveries.item.${discovery.id}.title`)}
           </motion.h3>
-          <motion.p className="text-sm md:text-base leading-relaxed font-body text-white" variants={fadeInUp}>
+          <motion.p className="text-base leading-relaxed font-body text-white/75 max-w-[55ch]" variants={fadeInUp}>
             {t(`discoveries.item.${discovery.id}.description`)}
           </motion.p>
           <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" variants={fadeInUp}>
-            <motion.p className="text-[10px] uppercase tracking-wider font-body mb-1 text-white">{t('discoveries.significance')}</motion.p>
-            <p className="text-sm font-body text-white">{t(`discoveries.item.${discovery.id}.significance`)}</p>
+            <motion.p className="eyebrow mb-1.5">{t('discoveries.significance')}</motion.p>
+            <p className="text-sm font-body text-white/90">{t(`discoveries.item.${discovery.id}.significance`)}</p>
           </motion.div>
-          <motion.p className="text-xs font-body text-white" variants={fadeInUp}>
+          <motion.p className="text-sm font-body text-white/55" variants={fadeInUp}>
             {t(`discoveries.item.${discovery.id}.keyFigure`)}
           </motion.p>
         </motion.div>
@@ -88,7 +103,7 @@ export default function Discoveries() {
   return (
     <motion.section id="discoveries" className="relative py-16 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionHeader title={t('discoveries.title')} subtitle={t('discoveries.subtitle')} tag={t('discoveries.tag')} />
+        <SectionHeader index="04" title={t('discoveries.title')} subtitle={t('discoveries.subtitle')} tag={t('discoveries.tag')} />
 
         <div ref={timelineRef} className="relative">
           <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2">
@@ -104,8 +119,8 @@ export default function Discoveries() {
               <motion.div
                 className="absolute left-0 md:left-1/2 top-12 -translate-x-1/2 w-3 h-3 rounded-full z-10"
                 style={{
-                  background: 'radial-gradient(circle at 40% 35%, rgba(255,255,255,0.8), rgba(255,255,255,0.2))',
-                  boxShadow: '0 0 20px rgba(255,255,255,0.2)',
+                  background: d.accent,
+                  boxShadow: `0 0 0 4px #000, 0 0 20px ${d.accent}`,
                 }}
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}

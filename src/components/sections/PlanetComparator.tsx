@@ -89,7 +89,7 @@ function MetricBar({ label, unit, nameA, nameB, displayA, displayB, pctA, pctB, 
         { name: nameB, display: displayB, pct: pctB, color: colorB },
       ].map((row) => (
         <div key={row.name} className="flex items-center gap-3">
-          <span className="w-16 shrink-0 text-[9px] font-body text-white/60 truncate">{row.name}</span>
+          <span className="w-16 shrink-0 text-[11px] font-body text-white/60 truncate">{row.name}</span>
           <div className="flex-1 h-3 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.05)' }}>
             <motion.div
               className="h-full rounded-full"
@@ -175,6 +175,7 @@ export default function PlanetComparator() {
     <motion.section id="compare" className="relative py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
+          index="03"
           title={t('comparator.title')}
           subtitle={t('comparator.subtitle')}
           tag={t('comparator.tag')}

@@ -341,7 +341,6 @@ export default function Planet3D({ planetId, size = 240, className }: Planet3DPr
   }, [])
 
   const inView = intersecting && pageVisible
-  const ringed = id === 'saturn' || id === 'uranus'
   const animate = !reducedMotion
 
   return (
@@ -351,8 +350,13 @@ export default function Planet3D({ planetId, size = 240, className }: Planet3DPr
       style={{ width: '100%', height: '100%', minHeight: size, maxHeight: size, overflow: 'hidden' }}
     >
       <Canvas
-        // Ringed worlds need camera elevation or the rings read as a single line.
-        camera={{ position: ringed ? [0, 1.5, 5.4] : [0, 0.35, 5.2], fov: 25 }}
+        // Ringed worlds need camera elevation or the rings read as a single
+        // line, and enough distance that the outer ring edge (2.32 radii for
+        // Saturn, 2.0 for Uranus) fits the square canvas instead of being cut.
+        camera={{
+          position: id === 'saturn' ? [0, 2.4, 10.6] : id === 'uranus' ? [0, 1.9, 9.2] : [0, 0.35, 5.2],
+          fov: 25,
+        }}
         dpr={[1, quality === 'high' ? 2 : 1.5]}
         // react-use-measure's scroll tracking races with the smooth-scroll loop
         // and could report a 0x0 box at mount, leaving the canvas unconfigured.

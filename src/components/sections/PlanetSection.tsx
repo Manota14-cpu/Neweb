@@ -60,6 +60,7 @@ export default function PlanetSection() {
     <motion.section id="planets" className="relative py-16 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
+          index="02"
           title={t('planets.title')}
           subtitle={t('planets.subtitle')}
           tag={t('planets.tag')}
@@ -74,14 +75,16 @@ export default function PlanetSection() {
             <input
               type="text"
               placeholder={t('planets.search')}
+              aria-label={t('planets.search')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full px-10 py-3 rounded-full text-xs font-body outline-none transition-all duration-300 text-white bg-white/5 border border-white/10"
+              className="w-full px-11 py-3.5 rounded-full text-base md:text-sm font-body outline-none transition-all duration-300 text-white bg-white/5 border border-white/10"
             />
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-white"
+                aria-label={t('planets.clear')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 grid place-items-center rounded-full text-xs text-white/70 hover:bg-white/10"
               >
                 ✕
               </button>
@@ -93,7 +96,8 @@ export default function PlanetSection() {
               <button
                 key={opt.value}
                 onClick={() => setTypeFilter(typeFilter === opt.value ? '' : opt.value)}
-                className="px-3 py-1.5 rounded-full text-[9px] tracking-wider uppercase font-body transition-all duration-300 text-white"
+                aria-pressed={typeFilter === opt.value}
+                className="px-3.5 py-2 rounded-full font-mono text-[11px] tracking-[0.06em] uppercase transition-all duration-300 text-white hover:border-white/30"
                 style={{
                   background: typeFilter === opt.value ? 'rgba(77,163,255,0.12)' : 'rgba(199,215,255,0.02)',
                   border: `1px solid ${typeFilter === opt.value ? 'rgba(77,163,255,0.2)' : 'rgba(199,215,255,0.04)'}`,
@@ -107,7 +111,8 @@ export default function PlanetSection() {
               <button
                 key={opt.value}
                 onClick={() => setTempFilter(tempFilter === opt.value ? '' : opt.value)}
-                className="px-3 py-1.5 rounded-full text-[9px] tracking-wider uppercase font-body transition-all duration-300 text-white"
+                aria-pressed={tempFilter === opt.value}
+                className="px-3.5 py-2 rounded-full font-mono text-[11px] tracking-[0.06em] uppercase transition-all duration-300 text-white hover:border-white/30"
                 style={{
                   background: tempFilter === opt.value ? 'rgba(77,163,255,0.12)' : 'rgba(199,215,255,0.02)',
                   border: `1px solid ${tempFilter === opt.value ? 'rgba(77,163,255,0.2)' : 'rgba(199,215,255,0.04)'}`,
@@ -119,7 +124,7 @@ export default function PlanetSection() {
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
-                className="px-3 py-1.5 rounded-full text-[9px] tracking-wider uppercase font-body text-white"
+                className="px-3 py-1.5 rounded-full text-[11px] tracking-wider uppercase font-body text-white"
               >
                 {t('planets.clear')}
               </button>

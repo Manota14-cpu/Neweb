@@ -30,6 +30,7 @@ const config: Config = {
       fontFamily: {
         heading: ['Clash Display', 'Space Grotesk', 'sans-serif'],
         body: ['Geist', 'Inter', 'sans-serif'],
+        mono: ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       animation: {
         'spin-slow': 'spin 120s linear infinite',

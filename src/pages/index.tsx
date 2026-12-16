@@ -81,9 +81,7 @@ export default function Home() {
           </SectionErrorBoundary>
           <div className="section-divider" />
           <SectionErrorBoundary>
-            <GsapParallax speed={-0.1} direction="down">
-              <BlackHoleSection />
-            </GsapParallax>
+            <BlackHoleSection />
           </SectionErrorBoundary>
           <div className="section-divider" />
           <SectionErrorBoundary>

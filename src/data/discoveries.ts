@@ -6,7 +6,10 @@ export interface DiscoveryData {
   significance: string
   keyFigure: string
   imageUrl: string
-  gradient: string
+  /** Photo credit. Every image is a NASA public-domain photo, self-hosted. */
+  credit: string
+  /** Accent used for the timeline node and the photo's edge glow. */
+  accent: string
   stats: { label: string; value: string }[]
 }
 
@@ -18,8 +21,9 @@ export const discoveries: DiscoveryData[] = [
     description: 'Humanity took its first steps on another world as Neil Armstrong and Buzz Aldrin landed the Lunar Module Eagle on the Sea of Tranquility. "That\'s one small step for man, one giant leap for mankind."',
     significance: 'First human footsteps on another celestial body — the greatest technological achievement of the 20th century.',
     keyFigure: 'Neil Armstrong, Buzz Aldrin, Michael Collins',
-    imageUrl: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800&q=80',
-    gradient: 'from-gray-800 via-blue-900 to-gray-900',
+    imageUrl: '/images/discoveries/moon-landing.webp',
+    credit: 'NASA · Apollo 11 (AS11-44-6550)',
+    accent: '#9CB8FF',
     stats: [
       { label: 'Mission Duration', value: '8 days, 3 hours' },
       { label: 'Distance Traveled', value: '953,054 km' },
@@ -34,8 +38,9 @@ export const discoveries: DiscoveryData[] = [
     description: 'Voyager 1 and 2 embarked on an epic journey through the outer solar system, sending back humanity\'s first close-up images of Jupiter, Saturn, Uranus, and Neptune. They now carry the Golden Record into interstellar space.',
     significance: 'First spacecraft to reach interstellar space — humanity\'s farthest ambassadors.',
     keyFigure: 'Carl Sagan, NASA JPL team',
-    imageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80',
-    gradient: 'from-indigo-900 via-blue-800 to-cyan-900',
+    imageUrl: '/images/discoveries/voyager.webp',
+    credit: 'NASA/JPL-Caltech',
+    accent: '#7FD3FF',
     stats: [
       { label: 'Current Distance', value: '24+ billion km' },
       { label: 'Years Operating', value: '47+ years' },
@@ -50,8 +55,9 @@ export const discoveries: DiscoveryData[] = [
     description: 'Orbiting above Earth\'s distorting atmosphere, Hubble has captured the universe in unprecedented detail. From the Pillars of Creation to the deepest field images, it revolutionized modern astronomy.',
     significance: 'Revealed the age of the universe (13.8 billion years) and proved its accelerating expansion.',
     keyFigure: 'Edwin Hubble (namesake), NASA/ESA',
-    imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80',
-    gradient: 'from-blue-950 via-purple-900 to-indigo-950',
+    imageUrl: '/images/discoveries/hubble.webp',
+    credit: 'NASA · STS-125',
+    accent: '#B79CFF',
     stats: [
       { label: 'Orbit Altitude', value: '547 km' },
       { label: 'Observations', value: '1.5+ million' },
@@ -66,8 +72,9 @@ export const discoveries: DiscoveryData[] = [
     description: 'A fleet of robotic explorers — Spirit, Opportunity, Curiosity, and Perseverance — have transformed Mars from a distant red dot into a world with ancient river deltas, organic molecules, and flying helicopters.',
     significance: 'Confirmed liquid water once flowed on Mars — paving the way for human exploration.',
     keyFigure: 'NASA JPL, international partners',
-    imageUrl: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=800&q=80',
-    gradient: 'from-orange-950 via-red-900 to-amber-950',
+    imageUrl: '/images/discoveries/mars-missions.webp',
+    credit: 'NASA/JPL-Caltech/MSSS',
+    accent: '#FF8A5B',
     stats: [
       { label: 'Rovers Landed', value: '4 successful' },
       { label: 'Total Kilometers', value: '75+ km' },
@@ -82,8 +89,9 @@ export const discoveries: DiscoveryData[] = [
     description: 'The most powerful telescope ever built — orbiting the Sun at L2, Webb peers through cosmic dust to reveal the first galaxies, exoplanet atmospheres, and the birth of stars in infrared light.',
     significance: 'Seeing the first stars and galaxies that formed after the Big Bang — rewriting cosmic history.',
     keyFigure: 'NASA/ESA/CSA, thousands of scientists',
-    imageUrl: 'https://images.unsplash.com/photo-1534445867742-43195f401b6c?w=800&q=80',
-    gradient: 'from-gray-900 via-gold-700 to-amber-900',
+    imageUrl: '/images/discoveries/james-webb.webp',
+    credit: 'NASA, ESA, CSA, STScI',
+    accent: '#F5C46B',
     stats: [
       { label: 'Mirror Diameter', value: '6.5 meters' },
       { label: 'Wavelength Range', value: '0.6-28 μm' },

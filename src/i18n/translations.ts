@@ -23,7 +23,7 @@ export type TranslationKey =
   | 'planetDetail.atmosphere' | 'planetDetail.missions' | 'planetDetail.facts'
   | 'planetDetail.profile' | 'planetDetail.share' | 'planetDetail.view3d' | 'planetDetail.comingSoon'
   | 'planetDetail.shareCopied' | 'planetDetail.dragHint' | 'planetDetail.back' | 'planetDetail.moonsShown'
-  | 'planetDetail.notFound' | 'planetDetail.backToHome'
+  | 'planetDetail.notFound' | 'planetDetail.backToHome' | 'planetDetail.prev' | 'planetDetail.next'
   | 'planetDetail.moons.title' | 'planetDetail.moons.none'
   | 'planetDetail.comparison.title' | 'planetDetail.comparison.vs' | 'planetDetail.comparison.earth'
   | 'planetDetail.comparison.metric.diameter' | 'planetDetail.comparison.metric.gravity' | 'planetDetail.comparison.metric.dayLength'
@@ -81,7 +81,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'planetDetail.stat.gravity': 'Gravity', 'planetDetail.stat.temperature': 'Temperature',
     'planetDetail.stat.moons': 'Moons', 'planetDetail.stat.discovery': 'Discovery',
     'planetDetail.atmosphere': 'Atmosphere', 'planetDetail.missions': 'Exploration Missions', 'planetDetail.facts': 'Interesting Facts',
-    'planetDetail.profile': 'Planet Profile', 'planetDetail.share': 'Share Planet', 'planetDetail.view3d': 'View in 3D — Coming Soon', 'planetDetail.comingSoon': 'Coming soon', 'planetDetail.notFound': 'Planet not found', 'planetDetail.backToHome': 'Back to Home',
+    'planetDetail.profile': 'Planet Profile', 'planetDetail.share': 'Share Planet', 'planetDetail.view3d': 'View in 3D — Coming Soon', 'planetDetail.comingSoon': 'Coming soon', 'planetDetail.notFound': 'Planet not found', 'planetDetail.backToHome': 'Back to Home', 'planetDetail.prev': 'Previous planet', 'planetDetail.next': 'Next planet',
     'planetDetail.shareCopied': 'Link copied', 'planetDetail.dragHint': 'Drag the planet to rotate it', 'planetDetail.back': 'Back', 'planetDetail.moonsShown': 'Notable moons',
     'planetDetail.moons.title': 'Main Moons', 'planetDetail.moons.none': 'No notable moons',
     'planetDetail.comparison.title': 'Size Comparison vs Earth', 'planetDetail.comparison.vs': 'vs', 'planetDetail.comparison.earth': 'Earth',
@@ -95,7 +95,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'data.tag': 'Dashboard', 'data.title': 'Space Data',
     'data.subtitle': 'The universe measured, quantified, and visualized.',
     'data.planetSizes': 'Planet Sizes',
-    'data.metric.0.label': 'Known Universe Age', 'data.metric.0.value': '13.8 BYR',
+    'data.metric.0.label': 'Known Universe Age', 'data.metric.0.value': '13.8 billion years',
     'data.metric.1.label': 'Observable Galaxies', 'data.metric.1.value': '2 Trillion',
     'data.metric.2.label': 'Confirmed Exoplanets', 'data.metric.2.value': '5,592',
     'data.metric.3.label': 'Active Satellites', 'data.metric.3.value': '9,900+',
@@ -267,7 +267,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'planetDetail.stat.gravity': 'Gravidade', 'planetDetail.stat.temperature': 'Temperatura',
     'planetDetail.stat.moons': 'Luas', 'planetDetail.stat.discovery': 'Descoberta',
     'planetDetail.atmosphere': 'Atmosfera', 'planetDetail.missions': 'Missões de Exploração', 'planetDetail.facts': 'Fatos Interessantes',
-    'planetDetail.profile': 'Perfil do Planeta', 'planetDetail.share': 'Compartilhar Planeta', 'planetDetail.view3d': 'Ver em 3D — Em Breve', 'planetDetail.comingSoon': 'Em breve', 'planetDetail.notFound': 'Planeta não encontrado', 'planetDetail.backToHome': 'Voltar ao Início',
+    'planetDetail.profile': 'Perfil do Planeta', 'planetDetail.share': 'Compartilhar Planeta', 'planetDetail.view3d': 'Ver em 3D — Em Breve', 'planetDetail.comingSoon': 'Em breve', 'planetDetail.notFound': 'Planeta não encontrado', 'planetDetail.backToHome': 'Voltar ao Início', 'planetDetail.prev': 'Planeta anterior', 'planetDetail.next': 'Próximo planeta',
     'planetDetail.shareCopied': 'Link copiado', 'planetDetail.dragHint': 'Arraste o planeta para o rodar', 'planetDetail.back': 'Voltar', 'planetDetail.moonsShown': 'Luas principais',
     'planetDetail.moons.title': 'Principais Luas', 'planetDetail.moons.none': 'Nenhuma lua notável',
     'planetDetail.comparison.title': 'Comparação de Tamanho vs Terra', 'planetDetail.comparison.vs': 'vs', 'planetDetail.comparison.earth': 'Terra',
@@ -281,7 +281,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'data.tag': 'Painel', 'data.title': 'Dados Espaciais',
     'data.subtitle': 'O universo medido, quantificado e visualizado.',
     'data.planetSizes': 'Tamanhos dos Planetas',
-    'data.metric.0.label': 'Idade do Universo Conhecido', 'data.metric.0.value': '13,8 BYR',
+    'data.metric.0.label': 'Idade do Universo Conhecido', 'data.metric.0.value': '13,8 bilhões de anos',
     'data.metric.1.label': 'Galáxias Observáveis', 'data.metric.1.value': '2 Trilhões',
     'data.metric.2.label': 'Exoplanetas Confirmados', 'data.metric.2.value': '5.592',
     'data.metric.3.label': 'Satélites Ativos', 'data.metric.3.value': '9.900+',
@@ -453,7 +453,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'planetDetail.stat.gravity': 'Gravedad', 'planetDetail.stat.temperature': 'Temperatura',
     'planetDetail.stat.moons': 'Lunas', 'planetDetail.stat.discovery': 'Descubrimiento',
     'planetDetail.atmosphere': 'Atmósfera', 'planetDetail.missions': 'Misiones de Exploración', 'planetDetail.facts': 'Datos Interesantes',
-    'planetDetail.profile': 'Perfil del Planeta', 'planetDetail.share': 'Compartir Planeta', 'planetDetail.view3d': 'Ver en 3D — Próximamente', 'planetDetail.comingSoon': 'Próximamente', 'planetDetail.notFound': 'Planeta no encontrado', 'planetDetail.backToHome': 'Volver al Inicio',
+    'planetDetail.profile': 'Perfil del Planeta', 'planetDetail.share': 'Compartir Planeta', 'planetDetail.view3d': 'Ver en 3D — Próximamente', 'planetDetail.comingSoon': 'Próximamente', 'planetDetail.notFound': 'Planeta no encontrado', 'planetDetail.backToHome': 'Volver al Inicio', 'planetDetail.prev': 'Planeta anterior', 'planetDetail.next': 'Planeta siguiente',
     'planetDetail.shareCopied': 'Enlace copiado', 'planetDetail.dragHint': 'Arrastra el planeta para rotarlo', 'planetDetail.back': 'Volver', 'planetDetail.moonsShown': 'Lunas principales',
     'planetDetail.moons.title': 'Lunas Principales', 'planetDetail.moons.none': 'Sin lunas notables',
     'planetDetail.comparison.title': 'Comparación de Tamaño vs Tierra', 'planetDetail.comparison.vs': 'vs', 'planetDetail.comparison.earth': 'Tierra',
@@ -467,7 +467,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'data.tag': 'Panel', 'data.title': 'Datos Espaciales',
     'data.subtitle': 'El universo medido, cuantificado y visualizado.',
     'data.planetSizes': 'Tamaños de los Planetas',
-    'data.metric.0.label': 'Edad del Universo Conocido', 'data.metric.0.value': '13,8 BYR',
+    'data.metric.0.label': 'Edad del Universo Conocido', 'data.metric.0.value': '13,8 mil millones de años',
     'data.metric.1.label': 'Galaxias Observables', 'data.metric.1.value': '2 Billones',
     'data.metric.2.label': 'Exoplanetas Confirmados', 'data.metric.2.value': '5.592',
     'data.metric.3.label': 'Satélites Activos', 'data.metric.3.value': '9.900+',
@@ -639,7 +639,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'planetDetail.stat.gravity': 'Gravité', 'planetDetail.stat.temperature': 'Température',
     'planetDetail.stat.moons': 'Lunes', 'planetDetail.stat.discovery': 'Découverte',
     'planetDetail.atmosphere': 'Atmosphère', 'planetDetail.missions': 'Missions d\'Exploration', 'planetDetail.facts': 'Faits Intéressants',
-    'planetDetail.profile': 'Profil de la Planète', 'planetDetail.share': 'Partager la Planète', 'planetDetail.view3d': 'Voir en 3D — Bientôt', 'planetDetail.comingSoon': 'Bientôt', 'planetDetail.notFound': 'Planète introuvable', 'planetDetail.backToHome': 'Retour à l\'Accueil',
+    'planetDetail.profile': 'Profil de la Planète', 'planetDetail.share': 'Partager la Planète', 'planetDetail.view3d': 'Voir en 3D — Bientôt', 'planetDetail.comingSoon': 'Bientôt', 'planetDetail.notFound': 'Planète introuvable', 'planetDetail.backToHome': 'Retour à l\'Accueil', 'planetDetail.prev': 'Planète précédente', 'planetDetail.next': 'Planète suivante',
     'planetDetail.shareCopied': 'Lien copié', 'planetDetail.dragHint': 'Faites glisser la planète pour la tourner', 'planetDetail.back': 'Retour', 'planetDetail.moonsShown': 'Lunes principales',
     'planetDetail.moons.title': 'Lunes Principales', 'planetDetail.moons.none': 'Aucune lune notable',
     'planetDetail.comparison.title': 'Comparaison de Taille vs Terre', 'planetDetail.comparison.vs': 'vs', 'planetDetail.comparison.earth': 'Terre',
@@ -653,7 +653,7 @@ const translations: Record<LangCode, Record<string, string>> = {
     'data.tag': 'Tableau de Bord', 'data.title': 'Données Spatiales',
     'data.subtitle': 'L\'univers mesuré, quantifié et visualisé.',
     'data.planetSizes': 'Tailles des Planètes',
-    'data.metric.0.label': 'Âge de l\'Univers Connu', 'data.metric.0.value': '13,8 BYR',
+    'data.metric.0.label': 'Âge de l\'Univers Connu', 'data.metric.0.value': '13,8 milliards d\'années',
     'data.metric.1.label': 'Galaxies Observables', 'data.metric.1.value': '2 Billions',
     'data.metric.2.label': 'Exoplanètes Confirmées', 'data.metric.2.value': '5 592',
     'data.metric.3.label': 'Satellites Actifs', 'data.metric.3.value': '9 900+',
