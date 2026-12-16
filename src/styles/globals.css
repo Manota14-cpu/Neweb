@@ -29,11 +29,11 @@
 html {
   scroll-behavior: auto;
   background: var(--bg-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -45,8 +45,10 @@ body {
 
 img { max-width: 100%; height: auto; }
 
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
+/* Longhands on purpose: the `text-wrap` shorthand also resets
+   text-wrap-mode, which silently overrides an inherited `white-space: nowrap`. */
+h1, h2, h3 { text-wrap-style: balance; }
+p { text-wrap-style: pretty; }
 
 /* Anchor jumps land below the fixed navbar instead of under it. */
 section[id] { scroll-margin-top: 88px; }
@@ -86,8 +88,8 @@ input, textarea, select {
 }
 
 @layer utilities {
-  .text-balance { text-wrap: balance; }
-  .text-pretty { text-wrap: pretty; }
+  .text-balance { text-wrap-style: balance; }
+  .text-pretty { text-wrap-style: pretty; }
   .tabular-nums { font-variant-numeric: tabular-nums; }
 
   .text-gradient {

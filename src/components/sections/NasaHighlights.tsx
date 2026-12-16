@@ -17,7 +17,7 @@ export default function NasaHighlights() {
     <motion.section id="nasa-highlights" className="relative py-16 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
-          index="08"
+          index="10"
           title={t('nasahighlights.title')}
           subtitle={t('nasahighlights.subtitle')}
           tag={t('nasahighlights.tag')}

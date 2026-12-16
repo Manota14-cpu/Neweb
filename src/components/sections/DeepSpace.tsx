@@ -83,15 +83,24 @@ export default function DeepSpace() {
     <motion.section
       ref={ref}
       id="deep-space"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-start pt-[18vh] justify-center overflow-hidden"
       style={{ opacity, scale }}
     >
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,1) 0%, #000000 100%)',
-        }}
-      />
+      {/* The Milky Way over Earth's limb, photographed from the ISS
+          (NASA, iss044e045215). It sits low so the headline keeps the dark sky. */}
+      <div className="absolute inset-x-0 bottom-0 h-[78%] pointer-events-none" aria-hidden="true">
+        <img
+          src="/images/deep-space.webp"
+          alt=""
+          width={1600}
+          height={687}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
+        />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #000 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.7) 100%)' }} />
+      </div>
+      <p className="eyebrow !text-[10px] !text-white/40 absolute bottom-4 right-4 z-10">NASA · ISS Expedition 44</p>
 
       {stars.map((star, i) => (
         <motion.div
@@ -129,7 +138,7 @@ export default function DeepSpace() {
           <span className="text-white">{t('deepspace.neverEnds')}</span>
         </motion.h2>
 
-        <motion.p className="text-base md:text-lg max-w-lg mx-auto mb-12 font-body font-light leading-relaxed text-white" variants={fadeInUp}>
+        <motion.p className="text-base md:text-lg max-w-lg mx-auto mb-12 font-body leading-relaxed text-white/80" variants={fadeInUp}>
           {t('deepspace.subtitle')}
         </motion.p>
 
@@ -137,8 +146,8 @@ export default function DeepSpace() {
           <MagneticButton
             className="text-white"
             style={{
-              background: '#000000',
-              border: '1px solid rgba(255,255,255,0.15)',
+              background: 'rgba(0,0,0,0.5)',
+              border: '1px solid rgba(255,255,255,0.2)',
             }}
             href="#hero"
           >
@@ -153,7 +162,7 @@ export default function DeepSpace() {
           <button
             onClick={toggleAudio}
             aria-pressed={audioOn}
-            className="px-6 py-4 rounded-full text-[10px] tracking-[0.2em] uppercase font-body transition-all duration-300"
+            className="px-6 py-4 rounded-full font-mono text-[11px] tracking-[0.08em] uppercase transition-all duration-300 backdrop-blur-md"
             style={{
               background: audioOn ? 'rgba(77,163,255,0.08)' : 'rgba(255,255,255,0.02)',
               border: `1px solid ${audioOn ? 'rgba(77,163,255,0.15)' : 'rgba(199,215,255,0.04)'}`,

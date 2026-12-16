@@ -22,6 +22,15 @@ function TopicIcon({ id, color }: { id: string; color: string }) {
   }
 }
 
+/** NASA imagery per topic (self-hosted). Artist concepts are labelled as such. */
+const TOPIC_MEDIA: Record<string, { src: string; credit: string }> = {
+  'black-holes': { src: '/images/universe/black-holes.webp', credit: 'NASA/JPL-Caltech · illustration' },
+  nebulae: { src: '/images/universe/nebulae.webp', credit: 'NASA, ESA, CSA, STScI · Webb' },
+  exoplanets: { src: '/images/universe/exoplanets.webp', credit: 'NASA/JPL-Caltech · illustration' },
+  galaxies: { src: '/images/universe/galaxies.webp', credit: 'NASA, ESA · Hubble' },
+  'dark-matter': { src: '/images/universe/dark-matter.webp', credit: 'NASA, ESA, CFHT · Abell 520' },
+}
+
 /** Bento layout on wide screens: two wide cards, then three. */
 const SPAN = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2']
 
@@ -43,16 +52,33 @@ function TopicCard({ topic, index }: { topic: typeof universeTopics[0]; index: n
       aria-expanded={expanded}
     >
       <motion.div
-        className="relative rounded-3xl overflow-hidden cursor-pointer h-full bg-black border border-gray-800/50"
+        className="relative rounded-3xl overflow-hidden cursor-pointer h-full bg-black border border-white/10 transition-colors group-hover:border-white/25"
         animate={{ scale: expanded ? 1.02 : 1 }}
         transition={{ type: "spring", stiffness: 250, damping: 20 }}
         whileHover={{ scale: 1.015 }}
       >
-        <div className="p-6 md:p-8">
+        {TOPIC_MEDIA[topic.id] && (
+          <div className={`relative overflow-hidden ${index < 2 ? 'aspect-[16/7]' : 'aspect-[16/9]'}`}>
+            <img
+              src={TOPIC_MEDIA[topic.id].src}
+              alt=""
+              width={1200}
+              height={750}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-premium group-hover:scale-[1.05]"
+            />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 40%, #000 100%)' }} />
+            <span className="eyebrow !text-[10px] !text-white/60 absolute top-3 right-3 px-2 py-1 rounded-md bg-black/50 backdrop-blur-sm">
+              {TOPIC_MEDIA[topic.id].credit}
+            </span>
+          </div>
+        )}
+        <div className="p-6 md:p-8 -mt-10 relative">
           <div className="flex items-start justify-between mb-5">
             <span
-              className="w-12 h-12 rounded-2xl grid place-items-center border"
-              style={{ background: `${topic.color}14`, borderColor: `${topic.color}33` }}
+              className="w-12 h-12 rounded-2xl grid place-items-center border backdrop-blur-md"
+              style={{ background: `${topic.color}22`, borderColor: `${topic.color}44` }}
             >
               <TopicIcon id={topic.id} color={topic.color} />
             </span>
@@ -112,7 +138,7 @@ export default function UniverseExploration() {
   return (
     <motion.section id="universe" className="relative py-16 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionHeader index="05" title={t('universe.title')} subtitle={t('universe.subtitle')} tag={t('universe.tag')} />
+        <SectionHeader index="07" title={t('universe.title')} subtitle={t('universe.subtitle')} tag={t('universe.tag')} />
 
         <motion.div
           className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-5"

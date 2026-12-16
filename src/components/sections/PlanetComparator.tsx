@@ -175,7 +175,7 @@ export default function PlanetComparator() {
     <motion.section id="compare" className="relative py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
-          index="03"
+          index="05"
           title={t('comparator.title')}
           subtitle={t('comparator.subtitle')}
           tag={t('comparator.tag')}

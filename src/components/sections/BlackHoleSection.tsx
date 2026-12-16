@@ -19,7 +19,7 @@ export default function BlackHoleSection() {
             initial="hidden"
             animate={isVisible ? 'visible' : 'hidden'}
           >
-            <SectionHeader index="06" align="left" title={t('blackhole.title')} subtitle={t('blackhole.subtitle')} tag={t('blackhole.tag')} />
+            <SectionHeader index="08" align="left" title={t('blackhole.title')} subtitle={t('blackhole.subtitle')} tag={t('blackhole.tag')} />
             <motion.p className="text-base md:text-lg leading-relaxed font-body mb-8 text-white/75 max-w-[52ch]" variants={fadeInUp}>
               {t('blackhole.desc')}
             </motion.p>

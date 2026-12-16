@@ -60,7 +60,7 @@ export default function PlanetSection() {
     <motion.section id="planets" className="relative py-16 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
-          index="02"
+          index="04"
           title={t('planets.title')}
           subtitle={t('planets.subtitle')}
           tag={t('planets.tag')}

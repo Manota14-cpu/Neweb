@@ -103,7 +103,7 @@ export default function Discoveries() {
   return (
     <motion.section id="discoveries" className="relative py-16 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionHeader index="04" title={t('discoveries.title')} subtitle={t('discoveries.subtitle')} tag={t('discoveries.tag')} />
+        <SectionHeader index="06" title={t('discoveries.title')} subtitle={t('discoveries.subtitle')} tag={t('discoveries.tag')} />
 
         <div ref={timelineRef} className="relative">
           <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2">

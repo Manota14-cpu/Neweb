@@ -7,6 +7,8 @@ import Footer from '@/components/layout/Footer'
 import Hero from '@/components/sections/Hero'
 import OrbitSystem from '@/components/sections/OrbitSystem'
 import PlanetSection from '@/components/sections/PlanetSection'
+import PlanetSpotlight from '@/components/sections/PlanetSpotlight'
+import ScaleJourney from '@/components/sections/ScaleJourney'
 import PlanetComparator from '@/components/sections/PlanetComparator'
 import Discoveries from '@/components/sections/Discoveries'
 import UniverseExploration from '@/components/sections/UniverseExploration'
@@ -56,6 +58,13 @@ export default function Home() {
             <GsapParallax speed={0.15}>
               <OrbitSystem />
             </GsapParallax>
+          </SectionErrorBoundary>
+          <div className="section-divider" />
+          <SectionErrorBoundary>
+            <PlanetSpotlight />
+          </SectionErrorBoundary>
+          <SectionErrorBoundary>
+            <ScaleJourney />
           </SectionErrorBoundary>
           <div className="section-divider" />
           <SectionErrorBoundary>

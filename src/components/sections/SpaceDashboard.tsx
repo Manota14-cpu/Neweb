@@ -68,7 +68,7 @@ export default function SpaceDashboard() {
   return (
     <section id="data" className="relative py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionHeader index="07" align="left" title={t('data.title')} subtitle={t('data.subtitle')} tag={t('data.tag')} />
+        <SectionHeader index="09" align="left" title={t('data.title')} subtitle={t('data.subtitle')} tag={t('data.tag')} />
 
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-4">
           {/* Hero figure, after the oversized counter on the Visual Solution pages. */}

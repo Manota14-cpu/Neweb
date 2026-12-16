@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import SunCorona from '@/components/effects/SunCorona'
 import MagneticButton from '@/components/ui/MagneticButton'
 import PlanetSVG from '@/components/planets/PlanetSVG'
+import VoyagerLive from '@/components/ui/VoyagerLive'
 
 const easeOutBack: [number, number, number, number] = [0.34, 1.56, 0.64, 1]
 
@@ -276,8 +277,18 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
+      {/* One live, factual number, the way current space sites open. */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        className="absolute z-10 left-4 bottom-4 sm:left-6 sm:bottom-6 md:left-12 md:bottom-8"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <VoyagerLive />
+      </motion.div>
+
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
       >

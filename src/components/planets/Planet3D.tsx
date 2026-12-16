@@ -294,6 +294,29 @@ function Starfield({ count, animate }: { count: number; animate: boolean }) {
   )
 }
 
+/** Camera framing per planet: ringed worlds sit farther back so the rings fit. */
+function cameraFor(id: string): [number, number, number] {
+  if (id === 'saturn') return [0, 2.4, 10.6]
+  if (id === 'uranus') return [0, 1.9, 9.2]
+  return [0, 0.35, 5.2]
+}
+
+/**
+ * The Canvas `camera` prop is only read on mount, so a model that switches
+ * planet in place (the spotlight) kept Earth's framing for Saturn and cropped
+ * its rings. Re-frame whenever the planet changes.
+ */
+function CameraRig({ id }: { id: string }) {
+  const camera = useThree((s) => s.camera)
+  useEffect(() => {
+    camera.position.set(...cameraFor(id))
+    camera.lookAt(0, 0, 0)
+    camera.updateProjectionMatrix()
+    invalidate()
+  }, [camera, id])
+  return null
+}
+
 /* -------------------------------------------------------------------------- */
 /* Public component                                                            */
 /* -------------------------------------------------------------------------- */
@@ -353,10 +376,7 @@ export default function Planet3D({ planetId, size = 240, className }: Planet3DPr
         // Ringed worlds need camera elevation or the rings read as a single
         // line, and enough distance that the outer ring edge (2.32 radii for
         // Saturn, 2.0 for Uranus) fits the square canvas instead of being cut.
-        camera={{
-          position: id === 'saturn' ? [0, 2.4, 10.6] : id === 'uranus' ? [0, 1.9, 9.2] : [0, 0.35, 5.2],
-          fov: 25,
-        }}
+        camera={{ position: cameraFor(id), fov: 25 }}
         dpr={[1, quality === 'high' ? 2 : 1.5]}
         // react-use-measure's scroll tracking races with the smooth-scroll loop
         // and could report a 0x0 box at mount, leaving the canvas unconfigured.
@@ -372,6 +392,7 @@ export default function Planet3D({ planetId, size = 240, className }: Planet3DPr
         {/* Suspense lives INSIDE Canvas: suspending outside tears down and
             rebuilds the WebGL context every time a texture loads. */}
         <FrameloopController active={inView} />
+        <CameraRig id={id} />
         <Suspense fallback={null}>
           <Starfield count={quality === 'high' ? 1200 : 500} animate={animate} />
           <PlanetMesh planetId={id} config={config} animate={animate} quality={quality} />
